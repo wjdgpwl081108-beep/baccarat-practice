@@ -527,7 +527,7 @@ const tot=h=>h.reduce((a,c)=>a+val(c),0)%10;
 const sum=()=>Math.round(KEYS.reduce((a,k)=>a+bets[k],0)*100)/100;
 const c2=n=>Math.round(n*100);
 const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const wait=ms=>new Promise(r=>setTimeout(r,reduced()?40:ms));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 let ac=null;
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
@@ -710,7 +710,7 @@ function slideCard(ce,from,T,ms){return new Promise(res=>{const t0=performance.n
 function restArms(){drawArm('L',restPos('L'));drawArm('R',restPos('R'))}
 async function put(el,third){const d=$('dealer'),k=el==='cP'?'L':'R',cl=k==='L'?'toP':'toB';
   const c=shoe.pop(),i=cid++;$(el).insertAdjacentHTML('beforeend',cardHTML(c,i,third));const ce=$('cd'+i);
-  if(reduced()){tone('card');await wait(40);return {c,i}}
+  if(reduced()){tone('card');await wait(650);return {c,i}}
   d.classList.remove('crossed');ce.classList.add('held','handed');const C=rel($('deck')),start=hand[k]||restPos(k),pick={x:C.x+(k==='L'?-6:6),y:C.y-4};
   await tween(k,start,pick,170,easeIO);
   d.classList.add(cl);const T=rel(ce);
