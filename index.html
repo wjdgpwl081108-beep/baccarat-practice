@@ -19,7 +19,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% -10%,#145a3c,transparent
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:14px max(3.5vw,12px) 40px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -526,7 +526,7 @@ const val=c=>c.r>=9?0:c.r+1;
 const tot=h=>h.reduce((a,c)=>a+val(c),0)%10;
 const sum=()=>Math.round(KEYS.reduce((a,k)=>a+bets[k],0)*100)/100;
 const c2=n=>Math.round(n*100);
-const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reduced=()=>false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 let ac=null;
