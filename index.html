@@ -498,6 +498,7 @@ body::before{background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(
 .board2{background:#d8d1bf!important}.board2 .cell,.board2 .mc{border-color:#c4bba5!important}
 .tray .chip,.rb{filter:brightness(.88)}
 .bar{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.45))!important}
+.gate>div::before{pointer-events:none!important}.gate .deal{position:relative;z-index:2}.gate{cursor:pointer;touch-action:manipulation}
 </style>
 <script>
 {
@@ -815,7 +816,7 @@ let entered=false;
 document.querySelector('.mainrow').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();document.querySelector(`.bet[data-k="${e.clientX<r.left+r.width/2?'P':'B'}"]`).click()});
 
 setInterval(()=>{if(entered&&!busy&&!tId&&!document.hidden&&idle<3&&Date.now()-lastEnd>5000)startTimer()},2000);
-$('enter').addEventListener('click',()=>{if(entered)return;entered=true;amb();$('gate').classList.add('out');setTimeout(()=>$('gate').remove(),600);restArms();startTimer()});
+const enterGame=()=>{if(entered)return;entered=true;const g=$('gate');if(g){g.classList.add('out');setTimeout(()=>{if(g.parentNode)g.remove()},600)}try{amb()}catch(e){}try{restArms()}catch(e){}startTimer()};$('gate').addEventListener('click',enterGame);$('gate').addEventListener('touchend',e=>{e.preventDefault();enterGame()},{passive:false});
 if(sound&&music){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});loadBgm();loadCheer()}catch(e){}}
 catchUp();
 (async()=>{try{if(!window.claude||typeof claude.use!=='function')return;const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;
