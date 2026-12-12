@@ -742,7 +742,7 @@ async function settle(wins,won){await wait(900);const d=$('dealer'),dk=$('deck')
 let lastEnd=0,idle=0;
 async function runRound(){if(busy)return;try{await runRoundInner()}catch(e){busy=false;$('dealer').classList.remove('lean','toP','toB');zero();others={};restArms();render();say('','','Place your bets!');setTimeout(()=>{if(!busy&&!tId)startTimer()},1500)}lastEnd=Date.now()}
 async function runRoundInner(){
-  if(busy)return;if(!sum())clearStacks();busy=true;stopTimer();$('dealer').classList.add('lean');const stake=sum();if(stake)last={...bets};idle=stake?0:idle+1;$('cP').innerHTML=$('cB').innerHTML=$('clP').innerHTML=$('clB').innerHTML='';
+  if(busy)return;if(!sum())clearStacks();busy=true;stopTimer();$('dealer').classList.add('lean');const stake=sum();if(stake)last={...bets};idle=0;$('cP').innerHTML=$('cB').innerHTML=$('clP').innerHTML=$('clB').innerHTML='';
   $('scP').textContent=$('scB').textContent='–';render();
   if(burnInfo){say('새 슈를 섞었어요','','New shoe!');burnInfo=null;await wait(1300)}
   say('','','No more bets!');
